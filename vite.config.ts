@@ -2,9 +2,31 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const outputDir = path.join(projectRoot, 'dist');
+const workspaceSource = [
+  'src/components',
+  'src/types/epc.ts',
+  'src/utils/api.ts',
+  'server/app.ts',
+  'netlify/functions/api.ts',
+];
+
+export default defineConfig(({command}) => {
+  const missingSource = workspaceSource.filter((entry) => !fs.existsSync(path.join(projectRoot, entry)));
+  if (missingSource.length > 0) {
+    if (command === 'build') {
+      console.warn(`Publishing the Meridian status page; missing workspace source: ${missingSource.join(', ')}`);
+    }
+    return {
+      root: path.join(projectRoot, 'recovery'),
+      build: {outDir: outputDir, emptyOutDir: true},
+    };
+  }
+
   return {
     plugins: [
       react(),
@@ -19,10 +41,9 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          const srcAssets = path.join(projectRoot, 'src/assets');
+          const distAssets = path.join(outputDir, 'src/assets');
+          if (fs.existsSync(outputDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
         },
@@ -30,7 +51,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': projectRoot,
       },
     },
     server: {
