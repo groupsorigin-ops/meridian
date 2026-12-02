@@ -1,0 +1,6 @@
+{
+  "name": "Meridian EPC — AI Qualified Lead Generation & Sales Pipeline",
+  "description": "End-to-end B2B EPC lead intelligence, signal verification, stakeholder mapping, compliant outreach drafting, and project sales qualification workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
