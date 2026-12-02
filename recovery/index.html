@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Workspace Unavailable | Meridian EPC</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #183033;
+        background: #f4f7f3;
+      }
+
+      body { margin: 0; }
+
+      main {
+        box-sizing: border-box;
+        inline-size: min(100%, 50rem);
+        min-block-size: 100svh;
+        margin-inline: auto;
+        padding: clamp(2rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+      }
+
+      .brand {
+        border-block-end: 1px solid #c9d7d0;
+        padding-block-end: 1rem;
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      section { margin-block-start: clamp(3rem, 12vh, 7rem); }
+
+      .status {
+        display: inline-block;
+        border: 1px solid #e7cd9b;
+        border-radius: 0.25rem;
+        margin: 0;
+        padding: 0.3rem 0.55rem;
+        background: #fff2d9;
+        color: #694719;
+        font-size: 0.8rem;
+        font-weight: 650;
+      }
+
+      h1 {
+        max-inline-size: 17ch;
+        margin-block: 1rem 1.25rem;
+        font: 500 clamp(2.5rem, 8vw, 4.75rem)/1.02 Georgia, serif;
+        letter-spacing: -0.045em;
+        overflow-wrap: anywhere;
+      }
+
+      .description {
+        max-inline-size: 46ch;
+        margin: 0;
+        color: #425752;
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">Meridian EPC</p>
+      <section aria-labelledby="status-title">
+        <p class="status">Deployment status</p>
+        <h1 id="status-title">Workspace temporarily unavailable.</h1>
+        <p class="description">This deployment is missing application files. Lead discovery, your sales pipeline, and other workspace tools are unavailable until the complete application is restored.</p>
+      </section>
+    </main>
+  </body>
+</html>

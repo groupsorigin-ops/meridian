@@ -2,6 +2,10 @@
 
 This package is pre-configured for **one-click serverless deployment** to either **Vercel** or **Netlify**, as well as standard Node.js hosting.
 
+## Source completeness
+
+The workspace entry point is `src/main.tsx`. If the exported UI or API source is missing, the build publishes `recovery/index.html` as a status page instead of publishing a broken workspace. The build log lists the missing paths. Restore the complete export, keeping the original `src/`, `server/`, and `netlify/functions/` directory structure, to build the workspace again. The status page does not serve the workspace API.
+
 ## 1. Environment Variables (Required on Both Platforms)
 
 Set these in **Vercel Project Settings → Environment Variables** or **Netlify Site Settings → Environment Variables**:
